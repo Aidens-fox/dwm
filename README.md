@@ -28,29 +28,56 @@ JetBrainsMono Nerd Font
 
 Sarasa Mono SC
 
+### 关于状态栏
+配置展示的图片状态栏需要在`.xinitrc`添加以下内容:
+
+```
+while true; do
+time=$(date +"%Y-%m-%d-(0%u)")
+timee=$(date +"%H:%M:%S")
+audio_raw=$(wpctl get-volume @DEFAULT_AUDIO_SINK@)
+
+if [[ "$audio_raw" == *"[MUTED]"* || "$audio_raw" == *"[NO]"* ]]; then
+    audio="MUTED"
+else
+    audio=$(echo "$audio_raw" | awk '{print ($2 * 100)"%"}')
+fi
+
+if [[ "$(< /sys/class/net/wlp0s20f0u6/operstate)" == "up" ]]; then
+    net_icon="*" 
+else
+    net_icon="-" 
+fi
+
+if ss -tln | grep  :7897; then #改成自己的代理端口
+    proxy_str="+"  
+else
+    proxy_str="-"       
+fi
+
+xsetroot -name "^b#928374^ $proxy_str ^b#7c6f64^ $net_icon ^b#665c54^  $audio ^b#3c3836^ 󱑂 $time ^b#1d2021^ $timee "
+   sleep 1s
+done &
+
+```
+
 ### 添加的补丁：
 
 #### dwm补丁
 
-dwm-stickyindicator
-
-dwm-sticky
-
 dwm-actualfullscreen
+
+dwm-resizecorners
 
 dwm-alwayscenter
 
-dwm-attachaside
-
-dwm-pertag
-
-dwm-restartsig
-
 dwm-scratchpad
 
-dwm-systray
+dwm-attachaside
 
-dwm-fullgaps
+dwm-status2d-systray
+
+dwm-pertag
 
 #### dmenu补丁
 
@@ -78,27 +105,9 @@ mod+` : 创建临时终端
 
 mod+shift+f ： 真正全屏
 
-mod+ctrl+q : 刷新配置
-
-mod+n : 打开网络管理器(nmtui)
-
-mod+g : 切换网格布局
-
 mod+q : 锁屏
 
-mod+shift+j : 窗口向下移动 
-
-mod+shift+k : 窗口向上移动 
-
-mod+a : 让当前聚焦窗口变成黏窗口
-
 mod+v : 打开剪贴板
-
-mod+= : 增加窗口间距
-
-mod+- : 减少窗口间距
-
-mod+shift+= : 恢复默认窗口间距
 
 ### st添加的快捷键:
 
